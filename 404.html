@@ -2,46 +2,44 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <title>药都曾氏 AI 中医体质顾问</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 16px; background: #F7F3EA; color: #1F3D2B; padding: 24px;
+  html, body { height: 100%; overflow: hidden; background: #F7F3EA; }
+  #app-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F7F3EA; }
+  .enter-mask {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; background: #F7F3EA; color: #1F3D2B; z-index: 2;
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif; text-align: center;
+    transition: opacity 0.25s;
   }
+  .enter-mask.hide { opacity: 0; pointer-events: none; }
   .ring {
     width: 34px; height: 34px; border-radius: 50%;
     border: 3px solid #C9D8C5; border-top-color: #1F3D2B;
     animation: spin 0.9s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  p { font-size: 14px; opacity: 0.85; line-height: 1.7; }
-  a { color: #8C5A2B; font-size: 13px; }
-  .wx-panel { display: none; width: 100%; max-width: 420px; }
-  html.wx .wx-panel { display: block; }
-  html.wx .loading { display: none; }
-  .wx-card {
-    background: #FFFDF7; border: 1px solid #E3D9C2; border-radius: 18px;
-    padding: 28px 22px; box-shadow: 0 10px 30px rgba(31,61,43,0.08);
+  .enter-mask p { font-size: 14px; opacity: 0.85; line-height: 1.7; }
+  .fallback {
+    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(247,243,234,0.96); z-index: 3;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif; text-align: center;
   }
-  .wx-title { font-size: 19px; font-weight: 700; letter-spacing: 1px; }
-  .wx-sub { margin-top: 10px; font-size: 13.5px; color: #566B5B; line-height: 1.8; }
-  .wx-btn {
-    display: block; margin: 22px auto 0; padding: 14px 20px; width: 100%;
-    background: #1E4433; color: #F7F2E4; border-radius: 999px;
-    font-size: 16px; letter-spacing: 2px; font-weight: 700; text-decoration: none;
+  .fallback.show { display: flex; }
+  .fb-card {
+    width: 100%; max-width: 420px; background: #FFFDF7; border: 1px solid #E3D9C2;
+    border-radius: 18px; padding: 26px 22px; box-shadow: 0 10px 30px rgba(31,61,43,0.08);
   }
-  .wx-tip { margin-top: 16px; font-size: 12px; color: #8A7B5C; line-height: 1.8; }
-  .wx-url { margin-top: 8px; font-size: 11px; color: #A79B82; word-break: break-all; }
-  .wx-copy {
-    margin-top: 10px; display: inline-block; font-size: 12px; color: #1E4433;
+  .fb-title { font-size: 17px; font-weight: 700; color: #1F3D2B; letter-spacing: 1px; }
+  .fb-sub { margin-top: 10px; font-size: 13px; color: #566B5B; line-height: 1.8; }
+  .fb-url { margin-top: 12px; font-size: 11px; color: #A79B82; word-break: break-all; }
+  .fb-copy {
+    margin-top: 12px; display: inline-block; font-size: 12px; color: #1E4433;
     border: 1px solid #1E4433; border-radius: 999px; padding: 6px 14px; background: transparent;
   }
-  .loading { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 </style>
 <script>
 (function () {
@@ -49,13 +47,31 @@
   var p = location.pathname || "/";
   var target = T + p + location.search + location.hash;
   var isWx = /MicroMessenger/i.test(navigator.userAgent);
-  if (isWx) {
-    document.documentElement.className = "wx";
-    document.addEventListener("DOMContentLoaded", function () {
-      var link = document.getElementById("wx-enter");
-      link.href = target;
-      document.getElementById("wx-url").textContent = target;
-      var btn = document.getElementById("wx-copy");
+
+  if (!isWx) {
+    location.replace(target);
+    return;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var frame = document.getElementById("app-frame");
+    var mask = document.getElementById("enter-mask");
+    var fallback = document.getElementById("fallback");
+    var loaded = false;
+
+    frame.addEventListener("load", function () {
+      if (loaded) return;
+      loaded = true;
+      mask.classList.add("hide");
+    });
+    frame.src = target;
+
+    setTimeout(function () {
+      if (loaded) return;
+      fallback.classList.add("show");
+      var urlBox = document.getElementById("fb-url");
+      urlBox.textContent = target;
+      var btn = document.getElementById("fb-copy");
       btn.addEventListener("click", function () {
         var done = function () { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制网址"; }, 2000); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -67,28 +83,28 @@
           document.body.removeChild(t); done();
         }
       });
-    });
-  } else {
-    location.replace(target);
-  }
+    }, 12000);
+  });
 })();
 </script>
 </head>
 <body>
-  <div class="loading">
+  <iframe id="app-frame" allow="camera; microphone; fullscreen" allowfullscreen></iframe>
+
+  <div class="enter-mask" id="enter-mask">
     <div class="ring"></div>
     <p>正在进入「药都曾氏 AI 中医体质顾问」…</p>
-    <a href="https://deploy-preview-2--yaodu-zeng-s-health.netlify.app/">若未自动跳转，请点此进入</a>
   </div>
 
-  <div class="wx-panel">
-    <div class="wx-card">
-      <div class="wx-title">药都曾氏 · AI 体质自查</div>
-      <div class="wx-sub">一张舌头照片 + 5 轮问答，了解当前体质和生活调理建议。</div>
-      <a class="wx-btn" id="wx-enter" href="https://deploy-preview-2--yaodu-zeng-s-health.netlify.app/">点击进入</a>
-      <div class="wx-tip">如果点击后提示「已停止访问」，请点右上角 ··· ，选择「在浏览器打开」继续访问。</div>
-      <div class="wx-url" id="wx-url"></div>
-      <button class="wx-copy" id="wx-copy" type="button">复制网址</button>
+  <div class="fallback" id="fallback">
+    <div class="fb-card">
+      <div class="fb-title">加载有点慢</div>
+      <div class="fb-sub">
+        如果页面一直空白，请点右上角 ··· ，选择「在浏览器打开」继续访问；
+        或复制下方网址到浏览器打开。
+      </div>
+      <div class="fb-url" id="fb-url"></div>
+      <button class="fb-copy" id="fb-copy" type="button">复制网址</button>
     </div>
   </div>
 </body>
