@@ -43,6 +43,26 @@
 </style>
 <script>
 (function () {
+  var V = "1212c";
+  try {
+    fetch("/build.txt?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (t) {
+        t = (t || "").trim();
+        if (!t || t === V) return;
+        try {
+          var u = new URL(location.href);
+          if (u.searchParams.get("v") === t) return;
+          u.searchParams.set("v", t);
+          location.replace(u.toString());
+        } catch (e) {}
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<script>
+(function () {
   var T = "https://deploy-preview-2--yaodu-zeng-s-health.netlify.app";
   var p = location.pathname || "/";
   var target = T + p + location.search + location.hash;
