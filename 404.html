@@ -59,12 +59,16 @@
     var fallback = document.getElementById("fallback");
     var loaded = false;
 
-    frame.addEventListener("load", function () {
-      if (loaded) return;
+    function reveal() { mask.classList.add("hide"); }
+    function markLoaded() {
       loaded = true;
-      mask.classList.add("hide");
-    });
+      reveal();
+      fallback.classList.remove("show");
+    }
+
+    frame.addEventListener("load", markLoaded);
     frame.src = target;
+    setTimeout(reveal, 3000);
 
     setTimeout(function () {
       if (loaded) return;
@@ -83,7 +87,7 @@
           document.body.removeChild(t); done();
         }
       });
-    }, 12000);
+    }, 15000);
   });
 })();
 </script>
