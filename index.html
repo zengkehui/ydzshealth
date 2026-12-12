@@ -5,20 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>药都曾氏 AI 中医体质顾问</title>
-<meta http-equiv="refresh" content="0;url=https://deploy-preview-2--yaodu-zeng-s-health.netlify.app/">
-<script>
-(function () {
-  var T = "https://deploy-preview-2--yaodu-zeng-s-health.netlify.app";
-  var p = location.pathname || "/";
-  location.replace(T + p + location.search + location.hash);
-})();
-</script>
 <style>
-  html, body { margin: 0; height: 100%; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
   body {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 14px; background: #F7F3EA; color: #1F3D2B;
-    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    gap: 16px; background: #F7F3EA; color: #1F3D2B; padding: 24px;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif; text-align: center;
   }
   .ring {
     width: 34px; height: 34px; border-radius: 50%;
@@ -26,13 +19,77 @@
     animation: spin 0.9s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  p { margin: 0; font-size: 14px; opacity: 0.85; }
+  p { font-size: 14px; opacity: 0.85; line-height: 1.7; }
   a { color: #8C5A2B; font-size: 13px; }
+  .wx-panel { display: none; width: 100%; max-width: 420px; }
+  html.wx .wx-panel { display: block; }
+  html.wx .loading { display: none; }
+  .wx-card {
+    background: #FFFDF7; border: 1px solid #E3D9C2; border-radius: 18px;
+    padding: 28px 22px; box-shadow: 0 10px 30px rgba(31,61,43,0.08);
+  }
+  .wx-title { font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+  .wx-sub { margin-top: 10px; font-size: 13.5px; color: #566B5B; line-height: 1.8; }
+  .wx-btn {
+    display: block; margin: 22px auto 0; padding: 14px 20px; width: 100%;
+    background: #1E4433; color: #F7F2E4; border-radius: 999px;
+    font-size: 16px; letter-spacing: 2px; font-weight: 700; text-decoration: none;
+  }
+  .wx-tip { margin-top: 16px; font-size: 12px; color: #8A7B5C; line-height: 1.8; }
+  .wx-url { margin-top: 8px; font-size: 11px; color: #A79B82; word-break: break-all; }
+  .wx-copy {
+    margin-top: 10px; display: inline-block; font-size: 12px; color: #1E4433;
+    border: 1px solid #1E4433; border-radius: 999px; padding: 6px 14px; background: transparent;
+  }
+  .loading { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 </style>
+<script>
+(function () {
+  var T = "https://deploy-preview-2--yaodu-zeng-s-health.netlify.app";
+  var p = location.pathname || "/";
+  var target = T + p + location.search + location.hash;
+  var isWx = /MicroMessenger/i.test(navigator.userAgent);
+  if (isWx) {
+    document.documentElement.className = "wx";
+    document.addEventListener("DOMContentLoaded", function () {
+      var link = document.getElementById("wx-enter");
+      link.href = target;
+      document.getElementById("wx-url").textContent = target;
+      var btn = document.getElementById("wx-copy");
+      btn.addEventListener("click", function () {
+        var done = function () { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制网址"; }, 2000); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(target).then(done, done);
+        } else {
+          var t = document.createElement("textarea");
+          t.value = target; document.body.appendChild(t); t.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(t); done();
+        }
+      });
+    });
+  } else {
+    location.replace(target);
+  }
+})();
+</script>
 </head>
 <body>
-  <div class="ring"></div>
-  <p>正在进入「药都曾氏 AI 中医体质顾问」…</p>
-  <a href="https://deploy-preview-2--yaodu-zeng-s-health.netlify.app/">若未自动跳转，请点此进入</a>
+  <div class="loading">
+    <div class="ring"></div>
+    <p>正在进入「药都曾氏 AI 中医体质顾问」…</p>
+    <a href="https://deploy-preview-2--yaodu-zeng-s-health.netlify.app/">若未自动跳转，请点此进入</a>
+  </div>
+
+  <div class="wx-panel">
+    <div class="wx-card">
+      <div class="wx-title">药都曾氏 · AI 体质自查</div>
+      <div class="wx-sub">一张舌头照片 + 5 轮问答，了解当前体质和生活调理建议。</div>
+      <a class="wx-btn" id="wx-enter" href="https://deploy-preview-2--yaodu-zeng-s-health.netlify.app/">点击进入</a>
+      <div class="wx-tip">如果点击后提示「已停止访问」，请点右上角 ··· ，选择「在浏览器打开」继续访问。</div>
+      <div class="wx-url" id="wx-url"></div>
+      <button class="wx-copy" id="wx-copy" type="button">复制网址</button>
+    </div>
+  </div>
 </body>
 </html>
