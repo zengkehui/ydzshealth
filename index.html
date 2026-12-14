@@ -46,6 +46,7 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   .enter-mask p { font-size: 14px; opacity: 0.85; line-height: 1.7; }
+  .enter-mask .enter-sub { font-size: 12px; opacity: 0.6; line-height: 1.8; }
   .fallback {
     position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
     padding: 24px; background: rgba(247,243,234,0.96); z-index: 3;
@@ -150,6 +151,7 @@
   <div class="enter-mask" id="enter-mask">
     <div class="ring"></div>
     <p>正在进入「药都曾氏 AI 中医体质顾问」…</p>
+    <p class="enter-sub">拍一张舌照 · 答 5 个小问题<br>免费拿体质报告 + 一周食谱</p>
   </div>
 
   <div class="fallback" id="fallback">
