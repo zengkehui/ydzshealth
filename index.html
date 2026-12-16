@@ -71,7 +71,7 @@
 </style>
 <script>
 (function () {
-  var V = "1212c";
+  var V = "1216a";
   try {
     fetch("/build.txt?ts=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.text() : ""; })
@@ -91,7 +91,7 @@
 </script>
 <script>
 (function () {
-  var T = "https://deploy-preview-2--yaodu-zeng-s-health.netlify.app";
+  var T = "https://app.ydzshealth.com";
   var p = location.pathname || "/";
   var target = T + p + location.search + location.hash;
   var isWx = /MicroMessenger/i.test(navigator.userAgent);
