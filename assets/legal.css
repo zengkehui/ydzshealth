@@ -1,0 +1,69 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background-color:#FAF7F2;
+  background-image:radial-gradient(rgba(140,109,70,.045) 1px,transparent 0),radial-gradient(rgba(30,77,59,.035) 1px,transparent 0);
+  background-size:28px 28px;background-position:0 0,14px 14px;
+  color:#1F2924;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+.page{max-width:480px;margin:0 auto;padding:16px 16px 44px;min-height:100vh;background:rgba(250,247,242,.72);box-shadow:0 0 40px rgba(30,77,59,.06)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.back{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:10px;color:rgba(31,41,36,.7);text-decoration:none;font-size:12px;font-weight:500}
+.back:hover{background:#F3ECE1}
+.brand{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:14px;font-weight:700;color:#1E4D3B;letter-spacing:.04em}
+.lang-btn{border:1px solid rgba(140,109,70,.28);background:#FFFDF9;color:#8C6D46;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.lang-btn:hover{background:#F3ECE1}
+.lang-en{display:none}
+html[data-lang="en"] .lang-zh{display:none}
+html[data-lang="en"] main .lang-en{display:block}
+html[data-lang="en"] .topbar .lang-en{display:inline}
+.hero{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;border:1px solid rgba(140,109,70,.25);background:#F3ECE1;color:#8C6D46}
+.chip.outline{background:transparent;color:rgba(31,41,36,.75);border-color:rgba(140,109,70,.3)}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:26px;line-height:1.3;color:#1E4D3B;margin:0 0 8px;letter-spacing:.03em}
+.hero p.intro{font-size:12.5px;line-height:1.75;color:rgba(31,41,36,.72);margin:0 0 6px}
+.updated{font-size:11px;color:rgba(31,41,36,.45);margin:0}
+.notice{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(140,109,70,.2);background:rgba(243,236,225,.6);border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.7;color:#8C6D46;margin:0 0 14px}
+.notice svg{flex:0 0 auto;margin-top:2px;width:16px;height:16px}
+.plans{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.plan{border:1px solid rgba(140,109,70,.18);background:#FFFDF9;border-radius:16px;padding:15px;box-shadow:0 4px 20px rgba(140,109,70,.06)}
+.plan.featured{border-color:rgba(30,77,59,.45);background:rgba(234,242,238,.45);box-shadow:0 6px 22px rgba(30,77,59,.10)}
+.plan-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plan-name{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:16px;font-weight:700;margin:0 0 4px}
+.plan-badge{display:inline-flex;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:600;background:#F3ECE1;color:#8C6D46;margin-left:6px;vertical-align:middle}
+.plan.featured .plan-badge{background:#EAF2EE;color:#1E4D3B}
+.plan-desc{font-size:11.5px;line-height:1.65;color:rgba(31,41,36,.6);margin:0}
+.plan-price{text-align:right;flex:0 0 auto}
+.price{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:21px;font-weight:700;color:#1E4D3B;line-height:1.2}
+.anchor{font-size:11px;color:rgba(31,41,36,.4);text-decoration:line-through}
+.features{list-style:none;padding:0;margin:11px 0 0;display:flex;flex-direction:column;gap:6px}
+.features li{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.6;color:rgba(31,41,36,.75)}
+.features li::before{content:"✓";color:#1E4D3B;font-weight:700;font-size:11px;line-height:1.8}
+.notes{border:1px solid rgba(140,109,70,.15);background:rgba(250,247,242,.85);border-radius:14px;padding:13px;margin:0 0 14px;display:flex;flex-direction:column;gap:7px}
+.notes p{margin:0;font-size:11.5px;line-height:1.65;color:rgba(31,41,36,.65)}
+.section{border:1px solid rgba(140,109,70,.15);background:#FFFDF9;border-radius:16px;padding:15px;margin-bottom:11px;box-shadow:0 4px 20px rgba(140,109,70,.05)}
+.section h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:14px;line-height:1.45;margin:0 0 7px;color:#1F2924}
+.section p{margin:0 0 7px;font-size:12px;line-height:1.75;color:rgba(31,41,36,.72)}
+.section p:last-child{margin-bottom:0}
+.section ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.section li{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.72;color:rgba(31,41,36,.72)}
+.section li::before{content:"";flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:rgba(140,109,70,.6);margin-top:8px}
+.cards-gap{display:flex;flex-direction:column;gap:11px;margin-bottom:2px}
+.entity{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(140,109,70,.2);background:rgba(250,247,242,.85);border-radius:14px;padding:13px;font-size:11.5px;line-height:1.7;color:rgba(31,41,36,.6);margin:0 0 12px}
+.entity svg{flex:0 0 auto;margin-top:2px;width:15px;height:15px;color:#8C6D46}
+.disclaimer{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(140,109,70,.2);background:rgba(243,236,225,.6);border-radius:14px;padding:12px 13px;font-size:11.5px;line-height:1.7;color:#8C6D46;margin:0 0 14px}
+.disclaimer svg{flex:0 0 auto;margin-top:2px;width:15px;height:15px}
+.action{border:1px solid rgba(30,77,59,.3);background:rgba(234,242,238,.45);border-radius:16px;padding:14px;margin:0 0 14px}
+.action h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:14px;margin:0 0 6px;color:#1E4D3B}
+.action p{font-size:11.5px;line-height:1.7;color:rgba(31,41,36,.65);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(140,109,70,.3);background:#FFFDF9;color:#1F2924;border-radius:10px;padding:7px 12px;font-size:11.5px;font-weight:600;text-decoration:none}
+.btn:hover{background:#F3ECE1}
+.legal-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;padding:6px 4px 2px;text-align:center;font-size:11.5px;font-weight:600}
+.legal-nav a{color:#8C6D46;text-decoration:none}
+.legal-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.legal-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+.legal-nav a.home{color:rgba(31,41,36,.5);font-weight:500}
+.page-foot{margin-top:10px;text-align:center;font-size:10.5px;color:rgba(31,41,36,.38)}
